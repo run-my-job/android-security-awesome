@@ -1,27 +1,15 @@
----
 # Run this locally with act - https://github.com/nektos/act
 # act -j lintMarkdown
 name: Lint Markdown
 
-on:  # yamllint disable-line rule:truthy
-  push:
-    branches: [master, main]
-    paths:
-      - '**.md'
-      - '.github/workflows/lint-markdown.yaml'
-  pull_request:
-    branches: [master, main]
-    paths:
-      - '**.md'
-      - '.github/workflows/lint-markdown.yaml'
-
+on: push # yamllint disable-line rule:truthy
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   lintMarkdown:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     timeout-minutes: 15
 
     steps:

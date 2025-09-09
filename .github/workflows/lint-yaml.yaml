@@ -1,31 +1,15 @@
----
 # Run this locally with act - https://github.com/nektos/act
 # act -j lintYaml
 name: Lint YAML
 
-on:  # yamllint disable-line rule:truthy
-  push:
-    branches: [master, main]
-    paths:
-      - '**.yml'
-      - '**.yaml'
-      - '.github/workflows/**.yml'
-      - '.github/workflows/**.yaml'
-  pull_request:
-    branches: [master, main]
-    paths:
-      - '**.yml'
-      - '**.yaml'
-      - '.github/workflows/**.yml'
-      - '.github/workflows/**.yaml'
-
+on: push # yamllint disable-line rule:truthy
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   lintYaml:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     timeout-minutes: 15
 
     steps:
